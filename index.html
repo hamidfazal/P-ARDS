@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARDS — Dr. Hamid Fazal's Clinical Pulmonology &amp; Respiratory Medicine Series</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2f6fc;
+            color: #1e2b3c;
+            line-height: 1.7;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(10, 40, 80, 0.08);
+            overflow: hidden;
+            padding: 2rem 2.5rem 2rem 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.75rem;
+            }
+            .container {
+                padding: 1.25rem 1rem;
+                border-radius: 1.25rem;
+            }
+        }
+
+        /* ---------- TYPOGRAPHY ---------- */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 600;
+            line-height: 1.3;
+            color: #0b2a4a;
+            letter-spacing: -0.01em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.25rem;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-top: 2.4rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #d9e6f5;
+            padding-bottom: 0.4rem;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.6rem;
+            color: #143b5e;
+        }
+        h4 {
+            font-size: 1.15rem;
+            margin-top: 1.4rem;
+            margin-bottom: 0.3rem;
+            color: #1a4a72;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+        a {
+            color: #1a6bb0;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            background: linear-gradient(145deg, #e7eff9, #d4e3f2);
+            border-radius: 1.75rem;
+            padding: 2.8rem 2.5rem 2.2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #1a5b8a;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #062340;
+            line-height: 1.15;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #1f4b70;
+            font-weight: 400;
+            margin-top: 0.2rem;
+            border-left: 4px solid #2b7abf;
+            padding-left: 1.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 1.8rem 1.2rem;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .hero-tagline {
+                font-size: 1rem;
+                padding-left: 0.9rem;
+            }
+        }
+
+        /* ---------- AUTHOR PROFILE CARD ---------- */
+        .author-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            background: #f0f6fe;
+            border-radius: 1.75rem;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.8rem;
+            align-items: center;
+            border: 1px solid #e1eefb;
+            box-shadow: 0 6px 18px rgba(20, 60, 120, 0.04);
+        }
+
+        .author-avatar {
+            flex: 0 0 120px;
+        }
+        .author-avatar img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 30, 60, 0.12);
+            display: block;
+            background: #cbdae9;
+        }
+
+        .author-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .author-name {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #05223d;
+            margin-bottom: 0.1rem;
+        }
+        .author-creds {
+            font-size: 0.95rem;
+            color: #1d5380;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .author-bio {
+            font-size: 0.98rem;
+            color: #1e3b56;
+            margin-bottom: 0.7rem;
+        }
+        .author-quote {
+            font-style: italic;
+            color: #1f5d88;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            display: inline-block;
+            font-size: 0.95rem;
+            border-left: 4px solid #2b7abf;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.65rem;
+            margin-top: 0.6rem;
+        }
+        .badge {
+            background: #ffffff;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #104472;
+            border: 1px solid #b8d3ec;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .author-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            .author-avatar {
+                flex: 0 0 100px;
+            }
+            .author-avatar img {
+                width: 100px;
+                height: 100px;
+            }
+            .badge-group {
+                justify-content: center;
+            }
+            .author-quote {
+                display: block;
+                text-align: center;
+            }
+        }
+
+        /* ---------- LEARNING OBJECTIVES ---------- */
+        .objectives-box {
+            background: #e6f0fa;
+            border-radius: 1.25rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid #1a6bb0;
+        }
+        .objectives-box h3 {
+            margin-top: 0;
+            color: #062340;
+        }
+        .objectives-box ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem 1.5rem;
+        }
+        .objectives-box li::before {
+            content: "▹ ";
+            color: #1a6bb0;
+            font-weight: 700;
+        }
+        @media (max-width: 600px) {
+            .objectives-box ul {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- CARDS & BOXES ---------- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        @media (max-width: 700px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .clinical-card {
+            background: #f7faff;
+            border-radius: 1.25rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #deeefa;
+            box-shadow: 0 4px 12px rgba(10, 50, 90, 0.03);
+            transition: box-shadow 0.2s;
+        }
+        .clinical-card:hover {
+            box-shadow: 0 8px 24px rgba(10, 50, 90, 0.06);
+        }
+        .clinical-card h4 {
+            margin-top: 0;
+            color: #0f3e64;
+        }
+
+        .pearl-card {
+            background: #ddeeff;
+            border-radius: 1.25rem;
+            padding: 1.5rem 1.8rem;
+            border-left: 8px solid #1a6bb0;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(10, 50, 90, 0.03);
+        }
+        .pearl-card h4 {
+            margin-top: 0;
+            color: #062340;
+        }
+
+        .highlight-box {
+            background: #fef9e7;
+            border-radius: 1rem;
+            padding: 1.2rem 1.8rem;
+            border-left: 6px solid #e6a817;
+            margin: 1.5rem 0;
+        }
+        .highlight-box strong {
+            color: #8a6d0b;
+        }
+
+        .pitfall-box {
+            background: #fdf0ed;
+            border-radius: 1rem;
+            padding: 1.2rem 1.8rem;
+            border-left: 6px solid #b33c2a;
+            margin: 1.5rem 0;
+        }
+        .pitfall-box strong {
+            color: #952b1b;
+        }
+
+        .takeaway-box {
+            background: #e1f0e8;
+            border-radius: 1.25rem;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #b3d5c4;
+            margin: 2rem 0;
+        }
+        .takeaway-box h3 {
+            margin-top: 0;
+            color: #0c4a34;
+        }
+        .takeaway-box ol {
+            padding-left: 1.5rem;
+            margin-bottom: 0;
+        }
+        .takeaway-box li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* ---------- TABLES ---------- */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 1rem;
+            border: 1px solid #dde6f0;
+            background: #fafcff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+        th {
+            background: #dde9f7;
+            color: #0b2a4a;
+            font-weight: 600;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid #b8cfe3;
+        }
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #e2ecf5;
+            vertical-align: top;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .table-wrap table {
+            min-width: 400px;
+        }
+
+        /* ---------- ALGORITHM STEPS ---------- */
+        .algorithm {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 1.8rem 0;
+        }
+        .alg-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #f4f9ff;
+            border-radius: 0.9rem;
+            padding: 1rem 1.5rem;
+            border: 1px solid #d3e4f5;
+        }
+        .alg-num {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a6bb0;
+            background: #d4e6fa;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .alg-content {
+            flex: 1;
+        }
+        .alg-content strong {
+            color: #0b3d66;
+        }
+
+        /* ---------- REFERENCES ---------- */
+        .ref-card {
+            background: #f2f8fe;
+            border-radius: 1.25rem;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 0.5rem 0;
+            border: 1px solid #d4e4f2;
+        }
+        .ref-card h3 {
+            margin-top: 0;
+        }
+        .ref-card ul {
+            padding-left: 1.4rem;
+            margin-bottom: 0;
+        }
+        .ref-card li {
+            margin-bottom: 0.3rem;
+            font-size: 0.93rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #dde9f5;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #3d6180;
+        }
+        .footer strong {
+            color: #0a3252;
+        }
+
+        /* ---------- MISC ---------- */
+        .text-muted {
+            color: #4d6d8a;
+        }
+        .mt-1 {
+            margin-top: 1rem;
+        }
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        .inline-code {
+            background: #ecf3fa;
+            padding: 0.1rem 0.5rem;
+            border-radius: 0.4rem;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #cddef0;
+            margin: 2rem 0;
+        }
+
+        /* small screens fine-tuning */
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .clinical-card {
+                padding: 1.2rem;
+            }
+            .takeaway-box {
+                padding: 1.2rem;
+            }
+            .ref-card {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ========== HERO ========== -->
+        <header class="hero">
+            <div class="hero-sub">Dr. Hamid Fazal's Clinical Pulmonology &amp; Respiratory Medicine Series</div>
+            <h1 class="hero-title">Acute Respiratory Distress Syndrome</h1>
+            <div class="hero-tagline">Understanding ARDS Through Clinical Reasoning, Physiology, and Compassionate Care</div>
+        </header>
+
+        <!-- ========== AUTHOR PROFILE ========== -->
+        <section class="author-card">
+            <div class="author-avatar">
+                <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" loading="lazy" />
+            </div>
+            <div class="author-info">
+                <div class="author-name">Dr. Hamid Fazal</div>
+                <div class="author-creds">MBBS, MD, ECFMG Certified, PGD (Nutrition)</div>
+                <div class="author-bio">
+                    Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Pulmonology, Critical Care Medicine,
+                    Neuropsychiatry, Community Mental Health, Cognitive Aging, Dementia, Chronic Kidney Disease, Dialysis Care,
+                    Clinical Nutrition, and Medical Education. His educational philosophy emphasizes bedside medicine, clinical reasoning,
+                    evidence-based practice, and compassionate patient-centered care. Through this series, he aims to bridge theoretical
+                    knowledge with real-world medicine, helping learners understand not only <em>what</em> to do but <em>why</em> clinicians make decisions.
+                </div>
+                <div class="badge-group">
+                    <span class="badge">Internal Medicine</span>
+                    <span class="badge">Pulmonology</span>
+                    <span class="badge">Respiratory Medicine</span>
+                    <span class="badge">Critical Care Medicine</span>
+                    <span class="badge">Clinical Reasoning</span>
+                    <span class="badge">Medical Education</span>
+                    <span class="badge">CKD &amp; Dialysis Care</span>
+                    <span class="badge">Clinical Nutrition</span>
+                    <span class="badge">Community Mental Health</span>
+                </div>
+                <div class="author-quote">"Understanding respiratory medicine through clinical reasoning, evidence, and compassionate care."</div>
+            </div>
+        </section>
+
+        <!-- ========== LEARNING OBJECTIVES ========== -->
+        <section class="objectives-box">
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Define ARDS and apply the Berlin criteria at the bedside</li>
+                <li>Understand the pathophysiology of diffuse alveolar damage</li>
+                <li>Recognize early clinical signs and common pitfalls</li>
+                <li>Differentiate ARDS from cardiogenic pulmonary oedema and other mimics</li>
+                <li>Implement evidence-based management including lung-protective ventilation</li>
+                <li>Identify prognostic factors and long-term sequelae</li>
+            </ul>
+        </section>
+
+        <!-- ========== CLINICAL INTRODUCTION ========== -->
+        <h2>Clinical Introduction</h2>
+        <p>
+            <strong>The scenario:</strong> It is 3 a.m. in the medical ICU. You are called to see a 54-year-old man with a history of
+            alcohol use disorder who was admitted 36 hours ago with severe pancreatitis. Over the past 8 hours, his oxygen
+            requirement has climbed from 2 L/min via nasal cannula to 15 L/min on a non-rebreather mask. His respiratory rate is
+            32/min, heart rate 118/min, and he is increasingly anxious. Arterial blood gas on 15 L/min shows pH 7.28, PaCO<sub>2</sub>
+            48 mmHg, PaO<sub>2</sub> 54 mmHg. Chest radiograph reveals bilateral patchy opacities with air bronchograms.
+        </p>
+        <p>
+            You suspect ARDS. But before you intubate, you pause&mdash;is this truly ARDS? Could this be cardiogenic pulmonary oedema?
+            What about multifocal pneumonia? The decisions you make in the next hour will determine this patient's trajectory.
+            This is the reality of managing ARDS: a syndrome defined by its clinical context, not by a single test.
+        </p>
+        <p>
+            In this teaching article, we will walk through the clinical reasoning, physiology, and evidence-based management of
+            ARDS&mdash;not as a checklist, but as a framework for thoughtful, patient-centred care.
+        </p>
+
+        <!-- ========== ANATOMY & PHYSIOLOGY ========== -->
+        <h2>Anatomy and Physiology Review</h2>
+        <p>
+            To understand ARDS, we must first understand the lung's delicate architecture. The alveolar-capillary membrane is
+            where gas exchange occurs&mdash;a thin interface of type I pneumocytes, basement membrane, and capillary endothelium.
+            Under normal conditions, this barrier is selectively permeable, allowing oxygen and carbon dioxide to diffuse freely
+            while keeping protein and fluid in the vascular space.
+        </p>
+        <p>
+            In ARDS, this barrier loses its integrity. The underlying pathophysiology is not simply a plumbing problem&mdash;it is
+            an inflammatory cascade that disrupts both the endothelial and epithelial surfaces. The result is a "leaky lung"
+            with protein-rich oedema, impaired surfactant function, and widespread alveolar collapse.
+        </p>
+        <p>
+            Clinically, this translates into refractory hypoxaemia, decreased lung compliance, and bilateral opacities on imaging.
+            The key physiological derangements are:
+        </p>
+        <ul>
+            <li><strong>V/Q mismatch:</strong> Perfusion to non-ventilated lung units creates shunt physiology.</li>
+            <li><strong>Decreased compliance:</strong> Stiff lungs require higher pressures to achieve tidal volumes.</li>
+            <li><strong>Pulmonary hypertension:</strong> Hypoxic vasoconstriction and microthrombi raise pulmonary artery pressures.</li>
+        </ul>
+        <p>
+            At the bedside, these physiological changes manifest as tachypnoea, dyspnoea, and the characteristic "stiff" feel
+            of the lungs during manual ventilation. Understanding this physiology is not academic&mdash;it directly informs
+            ventilator settings and fluid management.
+        </p>
+
+        <!-- ========== EPIDEMIOLOGY & RISK FACTORS ========== -->
+        <h2>Epidemiology and Risk Factors</h2>
+        <p>
+            ARDS is a common and devastating condition. Studies suggest an incidence of 5&ndash;10 per 100,000 population in the
+            general population, but the incidence is substantially higher in ICU patients&mdash;approaching 10% of all ICU
+            admissions and up to 25% of mechanically ventilated patients.
+        </p>
+        <p>
+            The mortality of ARDS has improved over the past two decades but remains significant at approximately 30&ndash;40%.
+            Importantly, mortality is strongly influenced by the underlying aetiology and the presence of co-morbidities.
+        </p>
+        <p>
+            <strong>Risk factors</strong> can be broadly categorised into direct and indirect lung injury:
+        </p>
+
+        <div class="card-grid">
+            <div class="clinical-card">
+                <h4>Direct (Pulmonary) Injury</h4>
+                <ul style="list-style:disc;padding-left:1.2rem;">
+                    <li>Pneumonia (bacterial, viral, fungal)</li>
+                    <li>Aspiration of gastric contents</li>
+                    <li>Pulmonary contusion</li>
+                    <li>Near-drowning</li>
+                    <li>Inhalation injury</li>
+                </ul>
+            </div>
+            <div class="clinical-card">
+                <h4>Indirect (Extrapulmonary) Injury</h4>
+                <ul style="list-style:disc;padding-left:1.2rem;">
+                    <li>Sepsis (most common overall)</li>
+                    <li>Severe trauma</li>
+                    <li>Pancreatitis</li>
+                    <li>Massive transfusion</li>
+                    <li>Drug overdose</li>
+                    <li>Cardiopulmonary bypass</li>
+                </ul>
+            </div>
+        </div>
+        <p>
+            <em>Sepsis is the single most common cause of ARDS</em>, accounting for approximately 40% of cases. The
+            presence of multiple risk factors significantly increases the likelihood of ARDS.
+        </p>
+
+        <!-- ========== PATHOPHYSIOLOGY ========== -->
+        <h2>Pathophysiology</h2>
+        <p>
+            The pathophysiology of ARDS is a dynamic, three-phase process. Understanding these phases helps clinicians
+            anticipate the clinical course and tailor management.
+        </p>
+
+        <h3>Exudative Phase (First 24&ndash;72 hours)</h3>
+        <p>
+            This is the phase of acute lung injury. Inflammatory mediators (TNF-&alpha;, IL-1&beta;, IL-6, IL-8) are released
+            in response to the initial insult. Neutrophils are recruited to the lung, where they release proteases and
+            reactive oxygen species, causing damage to the alveolar-capillary membrane. The endothelial barrier becomes
+            leaky, and protein-rich fluid fills the alveolar spaces. Surfactant production is impaired, and the
+            surfactant that remains is inactivated by the proteinaceous oedema. The result is alveolar collapse,
+            decreased compliance, and profound hypoxaemia.
+        </p>
+        <p>
+            <em>Clinical correlate:</em> Patients in this phase present with acute onset of dyspnoea, tachypnoea, and
+            refractory hypoxaemia. Chest imaging shows bilateral opacities.
+        </p>
+
+        <h3>Proliferative Phase (Day 4&ndash;14)</h3>
+        <p>
+            In this phase, the inflammatory response begins to subside, and repair mechanisms are initiated. Type II
+            pneumocytes proliferate and differentiate into type I cells to restore the epithelial barrier. Fibroblasts
+            migrate into the alveolar spaces and begin to lay down collagen. If the injury is severe, this can lead to
+            fibrosis and architectural distortion.
+        </p>
+        <p>
+            <em>Clinical correlate:</em> Some patients show improvement in oxygenation and compliance during this phase,
+            while others may develop persistent respiratory failure or progress to fibrotic lung disease.
+        </p>
+
+        <h3>Fibrotic Phase (After Day 14)</h3>
+        <p>
+            In a subset of patients, the proliferative phase transitions into a fibrotic phase characterised by
+            extensive collagen deposition and loss of functional lung units. This can result in chronic respiratory
+            failure, pulmonary hypertension, and long-term disability.
+        </p>
+        <p>
+            <em>Clinical correlate:</em> Patients who survive ARDS often have persistent pulmonary function abnormalities
+            and reduced exercise capacity. This underscores the importance of pulmonary rehabilitation and follow-up.
+        </p>
+
+        <!-- ========== CLINICAL PRESENTATION ========== -->
+        <h2>Clinical Presentation</h2>
+
+        <h3>History</h3>
+        <p>
+            The history in ARDS is primarily the history of the underlying condition&mdash;sepsis, pneumonia, trauma, or
+            pancreatitis. The respiratory symptoms typically develop acutely within 1 week of the known clinical insult.
+            Patients report progressive dyspnoea, tachypnoea, and a sensation of air hunger. Cough may be present but is
+            not a dominant feature. In the early stages, the patient may be anxious and restless from hypoxaemia.
+        </p>
+        <p>
+            <strong>Key historical clues:</strong>
+        </p>
+        <ul>
+            <li>Timing: acute onset within 7 days of a known risk factor</li>
+            <li>Progressive dyspnoea unresponsive to supplemental oxygen</li>
+            <li>No history of chronic heart failure or significant fluid overload</li>
+            <li>Absence of purulent sputum or haemoptysis (though pneumonia can co-exist)</li>
+        </ul>
+
+        <h3>Physical Examination</h3>
+        <p>
+            The physical examination of the ARDS patient is often dramatic. The patient is tachypnoeic, using accessory
+            muscles, and may have nasal flaring. Cyanosis may be evident in severe cases. Auscultation reveals
+            bilateral crackles that are typically diffuse and more prominent in dependent lung regions. Unlike
+            cardiogenic pulmonary oedema, the crackles are often fine and may be accompanied by bronchial breath
+            sounds in areas of consolidation.
+        </p>
+        <p>
+            <strong>Important bedside clues:</strong>
+        </p>
+        <ul>
+            <li><strong>Absence of jugular venous distension</strong> (helps differentiate from cardiogenic oedema)</li>
+            <li><strong>Normal or low cardiac output</strong> (as opposed to the high-output state of sepsis)</li>
+            <li><strong>Fever or hypothermia</strong> may reflect underlying infection</li>
+        </ul>
+
+        <!-- ========== CLINICAL REASONING ========== -->
+        <h2>Clinical Reasoning Section</h2>
+        <p>
+            <em>How does an experienced clinician think through ARDS?</em>
+        </p>
+        <p>
+            When I see a patient with acute respiratory failure, my first question is always: <strong>"Is this ARDS, or
+                something else?"</strong> The answer determines everything&mdash;ventilator strategy, fluid management,
+            and the need for additional investigations.
+        </p>
+        <p>
+            The Berlin criteria provide a structured approach, but they require careful interpretation. The key elements are:
+        </p>
+        <ul>
+            <li><strong>Timing:</strong> Within 1 week of a known clinical insult or new/worsening respiratory symptoms</li>
+            <li><strong>Imaging:</strong> Bilateral opacities not fully explained by effusion, collapse, or nodules</li>
+            <li><strong>Origin:</strong> Respiratory failure not fully explained by cardiac failure or fluid overload</li>
+            <li><strong>Oxygenation:</strong> PaO<sub>2</sub>/FiO<sub>2</sub> ≤ 300 mmHg with PEEP ≥ 5 cm H<sub>2</sub>O</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Why do we use PaO<sub>2</sub>/FiO<sub>2</sub>?</strong>
+            The P/F ratio is a simple, bedside measure of gas exchange efficiency. A P/F ratio ≤ 300 indicates significant
+            impairment. However, it is affected by the level of PEEP and is not a perfect discriminator. The Berlin
+            criteria specify PEEP ≥ 5 cm H<sub>2</sub>O to standardise the measurement.
+        </div>
+
+        <p>
+            <strong>Common diagnostic traps in ARDS:</strong>
+        </p>
+        <div class="pitfall-box">
+            <strong>Pitfall 1: Confusing ARDS with cardiogenic pulmonary oedema.</strong>
+            The distinction is not always clear. Cardiogenic oedema typically shows pleural effusions, cardiomegaly,
+            and perihilar opacities on chest X-ray. A history of heart failure, elevated BNP, and evidence of fluid
+            overload all point toward a cardiac cause. However, ARDS and cardiogenic oedema can co-exist, and patients
+            with heart failure may also develop ARDS. Echocardiography is essential in questionable cases.
+        </div>
+        <div class="pitfall-box">
+            <strong>Pitfall 2: Missing the underlying cause.</strong>
+            ARDS is a syndrome, not a diagnosis. It is critical to identify and treat the underlying cause&mdash;whether
+            it is sepsis, pneumonia, or another condition. Failure to do so will lead to clinical deterioration regardless
+            of how well you manage the respiratory failure.
+        </div>
+        <div class="pitfall-box">
+            <strong>Pitfall 3: Overlooking non-pulmonary organ dysfunction.</strong>
+            ARDS is rarely an isolated disease. It is often part of a multi-organ dysfunction syndrome. Monitoring for
+            renal failure, hepatic dysfunction, and coagulopathy is essential.
+        </div>
+
+        <!-- ========== DIFFERENTIAL DIAGNOSIS ========== -->
+        <h2>Differential Diagnosis</h2>
+        <p>
+            The differential diagnosis of ARDS is broad and includes conditions that present with acute hypoxaemic
+            respiratory failure and bilateral opacities. The table below highlights key differentiating features.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Condition</th>
+                        <th>Key Distinguishing Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cardiogenic Pulmonary Oedema</strong></td>
+                        <td>History of heart failure, JVD, S3 gallop, pleural effusions, elevated BNP, perihilar opacities</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bilateral Pneumonia</strong></td>
+                        <td>Fever, productive cough, leukocytosis, focal consolidation, positive cultures</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diffuse Alveolar Haemorrhage</strong></td>
+                        <td>Haemoptysis, falling Hb, diffuse opacities, BAL shows progressively bloodier returns</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acute Interstitial Pneumonia (AIP)</strong></td>
+                        <td>Idiopathic, rapid progression, characteristic CT findings, lung biopsy may be required</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acute Hypersensitivity Pneumonitis</strong></td>
+                        <td>Antigen exposure, fever, cough, centrilobular nodules on CT, improvement away from exposure</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Drug-Induced Lung Injury</strong></td>
+                        <td>Recent drug exposure (e.g., amiodarone, chemotherapy), may have a chronic component</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========== DIAGNOSTIC APPROACH ========== -->
+        <h2>Diagnostic Approach</h2>
+        <p>
+            The diagnostic approach to ARDS is systematic and begins with the bedside assessment.
+        </p>
+
+        <h3>History and Physical Examination</h3>
+        <p>
+            As described above, a thorough history and examination are essential. The presence of a known risk factor
+            within 7 days is a key criterion.
+        </p>
+
+        <h3>Pulse Oximetry and ABG Interpretation</h3>
+        <p>
+            Pulse oximetry is the first-line monitoring tool. However, ABG analysis is required for the diagnosis and
+            for calculating the P/F ratio. The P/F ratio categorises ARDS severity:
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>PaO<sub>2</sub>/FiO<sub>2</sub></th>
+                        <th>Mortality (approx.)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mild</strong></td>
+                        <td>201&ndash;300 mmHg</td>
+                        <td>~27%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Moderate</strong></td>
+                        <td>101&ndash;200 mmHg</td>
+                        <td>~32%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Severe</strong></td>
+                        <td>≤ 100 mmHg</td>
+                        <td>~45%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Chest Radiography</h3>
+        <p>
+            The chest X-ray in ARDS shows bilateral opacities that are often patchy and asymmetrical. The opacities are
+            typically more pronounced in the dependent lung regions. Pleural effusions are absent or small. Air
+            bronchograms may be present, indicating consolidation.
+        </p>
+
+        <h3>CT Imaging</h3>
+        <p>
+            CT of the chest is not routinely required but can be helpful in complex cases. In ARDS, CT reveals
+            bilateral ground-glass opacities with areas of consolidation. The distribution is often non-dependent
+            (unlike cardiogenic oedema, which is gravitational). CT can also help identify underlying conditions
+            such as pneumonia or pulmonary embolism.
+        </p>
+
+        <h3>Pulmonary Function Tests</h3>
+        <p>
+            PFTs are not helpful in the acute setting of ARDS. However, they are useful in the follow-up of survivors
+            to assess for restrictive defects and diffusion impairment.
+        </p>
+
+        <h3>Laboratory Investigations</h3>
+        <p>
+            Routine laboratory tests include:
+        </p>
+        <ul>
+            <li>Complete blood count (to assess for infection or bleeding)</li>
+            <li>Serum electrolytes and renal function (to guide fluid management)</li>
+            <li>Liver function tests (to assess for hepatic involvement)</li>
+            <li>Coagulation profile (to assess for DIC)</li>
+            <li>Blood cultures and other microbiological studies (to identify the underlying cause)</li>
+        </ul>
+
+        <h3>Microbiology</h3>
+        <p>
+            Cultures of blood, sputum, and urine are essential. In intubated patients, bronchoalveolar lavage (BAL)
+            or protected specimen brush (PSB) can be used to obtain lower respiratory tract samples for culture and
+            Gram stain.
+        </p>
+
+        <h3>Bronchoscopy</h3>
+        <p>
+            Bronchoscopy is not routinely required but may be useful in selected cases to:
+        </p>
+        <ul>
+            <li>Obtain BAL for microbiological diagnosis</li>
+            <li>Evaluate for alveolar haemorrhage</li>
+            <li>Rule out other causes of diffuse lung disease</li>
+        </ul>
+
+        <h3>Clinical Decision-Making</h3>
+        <p>
+            The diagnosis of ARDS is a clinical diagnosis based on the Berlin criteria. There is no single test that
+            confirms ARDS. The diagnosis requires a combination of history, examination, imaging, and oxygenation
+            criteria, with exclusion of cardiogenic pulmonary oedema and other causes.
+        </p>
+
+        <!-- ========== SEVERITY ASSESSMENT ========== -->
+        <h2>Severity Assessment and Risk Stratification</h2>
+        <p>
+            The Berlin criteria provide a severity classification based on the P/F ratio at the time of diagnosis.
+            This classification has prognostic value:
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Berlin Severity</th>
+                        <th>PaO<sub>2</sub>/FiO<sub>2</sub></th>
+                        <th>PEEP (cm H<sub>2</sub>O)</th>
+                        <th>Key Considerations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mild</strong></td>
+                        <td>201&ndash;300</td>
+                        <td>≥ 5</td>
+                        <td>Often managed with NIV, close monitoring</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Moderate</strong></td>
+                        <td>101&ndash;200</td>
+                        <td>≥ 5</td>
+                        <td>Usually requires invasive mechanical ventilation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Severe</strong></td>
+                        <td>≤ 100</td>
+                        <td>≥ 5</td>
+                        <td>High mortality; consider ECMO, prone positioning</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Other prognostic factors include:
+        </p>
+        <ul>
+            <li><strong>Age</strong> &mdash; older age is associated with higher mortality</li>
+            <li><strong>Non-pulmonary organ failure</strong> &mdash; SOFA score ≥ 2 at diagnosis is a poor prognostic sign</li>
+            <li><strong>Underlying aetiology</strong> &mdash; ARDS from sepsis has a higher mortality than ARDS from trauma</li>
+            <li><strong>Immunocompromised status</strong> &mdash; worse outcomes</li>
+        </ul>
+
+        <!-- ========== MANAGEMENT APPROACH ========== -->
+        <h2>Management Approach</h2>
+        <p>
+            The management of ARDS is multifaceted and requires a coordinated approach. The goals are to provide
+            supportive care, treat the underlying cause, and prevent further injury.
+        </p>
+
+        <h3>Initial Stabilisation</h3>
+        <p>
+            The ABCs are paramount. Ensure a patent airway and adequate breathing. For patients with severe hypoxaemia,
+            early intubation and mechanical ventilation are often required. However, some patients with mild ARDS may
+            be managed with non-invasive ventilation (NIV) or high-flow nasal oxygen (HFNO).
+        </p>
+
+        <h3>Oxygen Therapy</h3>
+        <p>
+            The goal of oxygen therapy is to maintain SpO<sub>2</sub> between 88&ndash;95% and PaO<sub>2</sub> between
+            55&ndash;80 mmHg. In the intubated patient, the FiO<sub>2</sub> is titrated to achieve these targets.
+            Hyperoxaemia should be avoided as it may worsen lung injury through the production of reactive oxygen species.
+        </p>
+
+        <h3>Non-Pharmacological Management</h3>
+        <ul>
+            <li><strong>Prone positioning:</strong> In patients with severe ARDS, prone positioning improves oxygenation
+            and mortality. The mechanism is through improved V/Q matching and more homogeneous lung inflation.</li>
+            <li><strong>Neuromuscular blockade:</strong> In the early phase of severe ARDS, neuromuscular blockers
+            (e.g., cisatracurium) can improve oxygenation and reduce ventilator-induced lung injury.</li>
+            <li><strong>ECMO:</strong> Extracorporeal membrane oxygenation is a rescue therapy for patients with
+            refractory hypoxaemia who have failed conventional management.</li>
+        </ul>
+
+        <h3>Drug Therapy</h3>
+        <p>
+            No specific pharmacological therapy has been shown to improve mortality in ARDS. However, management of
+            the underlying cause is essential:
+        </p>
+        <ul>
+            <li><strong>Antibiotics:</strong> For sepsis or pneumonia, based on culture results and local resistance patterns</li>
+            <li><strong>Vasopressors:</strong> For haemodynamic support in septic shock (norepinephrine is the first-line agent)</li>
+            <li><strong>Corticosteroids:</strong> Limited role; may be considered in severe ARDS with refractory hypoxaemia,
+            but evidence is mixed</li>
+        </ul>
+
+        <h3>Inpatient Management</h3>
+        <p>
+            The cornerstone of ARDS management in the ICU is <strong>lung-protective ventilation</strong>.
+        </p>
+        <div class="highlight-box">
+            <strong>Lung-Protective Ventilation Strategy (ARDSNet Protocol)</strong><br />
+            • Tidal volume: 6 mL/kg of ideal body weight (IBW)<br />
+            • Plateau pressure: ≤ 30 cm H<sub>2</sub>O<br />
+            • Driving pressure (plateau pressure − PEEP): ≤ 15 cm H<sub>2</sub>O<br />
+            • PEEP: Set using the PEEP-FiO<sub>2</sub> table to achieve optimal oxygenation<br />
+            • Respiratory rate: Adjust to maintain pH between 7.30 and 7.45
+        </div>
+        <p>
+            This strategy has been shown to reduce mortality by reducing ventilator-induced lung injury (VILI).
+        </p>
+
+        <h3>Outpatient Management and Follow-Up</h3>
+        <p>
+            Survivors of ARDS often have significant morbidity, including:
+        </p>
+        <ul>
+            <li>Pulmonary function abnormalities (restrictive defect, reduced diffusion capacity)</li>
+            <li>Reduced exercise capacity</li>
+            <li>Neurocognitive impairment</li>
+            <li>Psychiatric conditions (PTSD, anxiety, depression)</li>
+        </ul>
+        <p>
+            Follow-up should include pulmonary function testing, imaging as needed, and a multidisciplinary approach
+            involving pulmonary rehabilitation, physical therapy, and psychological support.
+        </p>
+
+        <h3>ICU Considerations</h3>
+        <ul>
+            <li><strong>Sedation:</strong> Minimise sedation to facilitate early mobility and weaning</li>
+            <li><strong>Fluid management:</strong> Conservative fluid management is preferred (target CVP < 8 mmHg,
+            avoid positive fluid balance)</li>
+            <li><strong>Nutrition:</strong> Early enteral nutrition is recommended</li>
+            <li><strong>DVT prophylaxis:</strong> All patients should receive pharmacological and mechanical prophylaxis</li>
+            <li><strong>Stress ulcer prophylaxis:</strong> Recommended in mechanically ventilated patients</li>
+        </ul>
+
+        <h3>Mechanical Ventilation Considerations</h3>
+        <ul>
+            <li><strong>Mode:</strong> Assist-control (AC) or pressure-regulated volume control (PRVC) are commonly used</li>
+            <li><strong>PEEP:</strong> Individualised PEEP titration using the PEEP-FiO<sub>2</sub> table or oesophageal pressure</li>
+            <li><strong>Recruitment manoeuvres:</strong> May be considered but should be used with caution due to the risk
+            of barotrauma</li>
+            <li><strong>Weaning:</strong> Daily spontaneous breathing trials should be performed to assess readiness for extubation</li>
+        </ul>
+
+        <h3>Special Populations</h3>
+        <ul>
+            <li><strong>Paediatric patients:</strong> ARDS in children is managed similarly, with attention to age-appropriate
+            ventilator settings and protocols</li>
+            <li><strong>Pregnant patients:</strong> ARDS in pregnancy is rare but carries a high mortality. Management is
+            similar, with consideration of the effects of prone positioning and ECMO on the foetus</li>
+            <li><strong>Immunocompromised patients:</strong> Higher mortality; aggressive diagnostic workup for opportunistic
+            infections is essential</li>
+        </ul>
+
+        <h3>Prevention</h3>
+        <ul>
+            <li><strong>Vaccination:</strong> Influenza and pneumococcal vaccination reduce the risk of pneumonia-related ARDS</li>
+            <li><strong>Smoking cessation:</strong> Reduces the risk of ARDS in the setting of trauma and other risk factors</li>
+            <li><strong>Early recognition and treatment of sepsis:</strong> The single most important intervention</li>
+        </ul>
+
+        <!-- ========== COMPLICATIONS ========== -->
+        <h2>Complications</h2>
+        <ul>
+            <li><strong>Ventilator-associated pneumonia (VAP):</strong> Common in mechanically ventilated patients; prevention
+            includes head-of-bed elevation and oral hygiene</li>
+            <li><strong>Barotrauma:</strong> Pneumothorax, pneumomediastinum, and subcutaneous emphysema are risks of high
+            airway pressures</li>
+            <li><strong>Pulmonary fibrosis:</strong> Can occur in the fibrotic phase and lead to chronic respiratory failure</li>
+            <li><strong>Pulmonary hypertension:</strong> Due to vascular remodelling and hypoxic vasoconstriction</li>
+            <li><strong>Organ failure:</strong> Multi-organ dysfunction syndrome (MODS) is a major cause of mortality</li>
+            <li><strong>Long-term cognitive and psychological sequelae:</strong> PTSD, cognitive impairment, and depression
+            are common in survivors</li>
+        </ul>
+
+        <!-- ========== PROGNOSIS ========== -->
+        <h2>Prognosis</h2>
+        <p>
+            The prognosis of ARDS is highly variable and depends on the underlying aetiology, severity of illness, and
+            the presence of co-morbidities. The overall mortality of ARDS has improved over the past two decades and
+            is now estimated at 30&ndash;40%. However, mortality is significantly higher in patients with severe ARDS
+            (P/F ratio ≤ 100) and in those with non-pulmonary organ failure.
+        </p>
+        <p>
+            Survivors of ARDS often have a prolonged recovery. Many patients return to near-normal pulmonary function
+            within 6&ndash;12 months, but others may have persistent abnormalities. Quality of life is often reduced,
+            and survivors frequently report fatigue, weakness, and cognitive difficulties.
+        </p>
+
+        <!-- ========== COMMON PITFALLS ========== -->
+        <h2>Common Pitfalls</h2>
+
+        <div class="pitfall-box">
+            <strong>Pitfall 1: Failing to recognise ARDS early.</strong>
+            The early signs of ARDS&mdash;increasing oxygen requirement, tachypnoea, and bilateral opacities on CXR&mdash;are
+            often attributed to other causes. A high index of suspicion is required.
+        </div>
+        <div class="pitfall-box">
+            <strong>Pitfall 2: Using large tidal volumes.</strong>
+            Traditional tidal volumes of 10&ndash;12 mL/kg have been shown to cause ventilator-induced lung injury. Always
+            use 6 mL/kg of IBW.
+        </div>
+        <div class="pitfall-box">
+            <strong>Pitfall 3: Ignoring fluid balance.</strong>
+            Overzealous fluid resuscitation can worsen pulmonary oedema. A conservative fluid strategy is preferred.
+        </div>
+        <div class="pitfall-box">
+            <strong>Pitfall 4: Not treating the underlying cause.</strong>
+            ARDS is a syndrome; the underlying condition (e.g., sepsis) must be aggressively treated.
+        </div>
+        <div class="pitfall-box">
+            <strong>Pitfall 5: Missing the diagnosis in atypical presentations.</strong>
+            ARDS can present without a clear antecedent event. Consider ARDS in any patient with acute hypoxaemic
+            respiratory failure and bilateral opacities.
+        </div>
+
+        <!-- ========== CLINICAL PEARLS ========== -->
+        <h2>Clinical Pearls</h2>
+
+        <div class="pearl-card">
+            <h4>Pearl 1: The P/F ratio is dynamic.</h4>
+            <p>The P/F ratio changes with the level of PEEP. The Berlin criteria require a PEEP of ≥ 5 cm H<sub>2</sub>O.
+            Re-evaluate the P/F ratio after a PEEP change to assess response.</p>
+        </div>
+
+        <div class="pearl-card">
+            <h4>Pearl 2: Driving pressure is the key ventilator parameter.</h4>
+            <p>Driving pressure (plateau pressure − PEEP) is a better predictor of mortality than plateau pressure alone.
+            Keep driving pressure ≤ 15 cm H<sub>2</sub>O.</p>
+        </div>
+
+        <div class="pearl-card">
+            <h4>Pearl 3: Prone positioning saves lives.</h4>
+            <p>In patients with severe ARDS, prone positioning for 16 hours per day has been shown to reduce mortality.
+            Do not wait until the patient is critically unstable to prone.</p>
+        </div>
+
+        <div class="pearl-card">
+            <h4>Pearl 4: ARDS is not a diagnosis of exclusion.</h4>
+            <p>It is a clinical syndrome defined by the Berlin criteria. While other causes of respiratory failure must
+            be ruled out, the diagnosis is based on positive criteria, not exclusion.</p>
+        </div>
+
+        <div class="pearl-card">
+            <h4>Pearl 5: Remember the "baby lung."</h4>
+            <p>In ARDS, only a portion of the lung is ventilated (the "baby lung"). Ventilating the whole lung with
+            a normal tidal volume injures the aerated lung. Keep tidal volumes low.</p>
+        </div>
+
+        <!-- ========== STEPWISE CLINICAL ALGORITHM ========== -->
+        <h2>Stepwise Clinical Algorithm</h2>
+
+        <div class="algorithm">
+
+            <div class="alg-step">
+                <div class="alg-num">1</div>
+                <div class="alg-content">
+                    <strong>Identify at-risk patient</strong><br />
+                    Any patient with a known risk factor (sepsis, pneumonia, trauma, pancreatitis, etc.) who develops
+                    acute dyspnoea and hypoxaemia.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">2</div>
+                <div class="alg-content">
+                    <strong>Obtain ABG and calculate P/F ratio</strong><br />
+                    Ensure PEEP ≥ 5 cm H<sub>2</sub>O (or CPAP ≥ 5 cm H<sub>2</sub>O). P/F ≤ 300 suggests ARDS.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">3</div>
+                <div class="alg-content">
+                    <strong>Obtain chest imaging</strong><br />
+                    Look for bilateral opacities not fully explained by effusion, collapse, or nodules.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">4</div>
+                <div class="alg-content">
+                    <strong>Exclude cardiogenic pulmonary oedema</strong><br />
+                    Check BNP, echocardiography, and assess for JVD, S3, and pleural effusions.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">5</div>
+                <div class="alg-content">
+                    <strong>Confirm Berlin criteria</strong><br />
+                    Timing (≤ 7 days), imaging (bilateral opacities), origin (not cardiac/fluid overload), oxygenation
+                    (P/F ≤ 300 with PEEP ≥ 5).
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">6</div>
+                <div class="alg-content">
+                    <strong>Initiate lung-protective ventilation</strong><br />
+                    Tidal volume 6 mL/kg IBW, plateau ≤ 30, driving pressure ≤ 15, PEEP per PEEP-FiO<sub>2</sub> table.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">7</div>
+                <div class="alg-content">
+                    <strong>Treat the underlying cause</strong><br />
+                    Antibiotics for sepsis/pneumonia, source control, supportive care.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">8</div>
+                <div class="alg-content">
+                    <strong>Consider adjunctive therapies</strong><br />
+                    Prone positioning for severe ARDS (P/F ≤ 100); neuromuscular blockade; consider ECMO for refractory hypoxaemia.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">9</div>
+                <div class="alg-content">
+                    <strong>Monitor and wean</strong><br />
+                    Daily spontaneous breathing trials, assess readiness for extubation, and manage complications.
+                </div>
+            </div>
+
+            <div class="alg-step">
+                <div class="alg-num">10</div>
+                <div class="alg-content">
+                    <strong>Plan for long-term follow-up</strong><br />
+                    Pulmonary rehabilitation, PFTs, imaging, and multidisciplinary care for survivors.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========== TAKE-HOME MESSAGES ========== -->
+        <div class="takeaway-box">
+            <h3>Take-Home Messages</h3>
+            <ol>
+                <li><strong>ARDS is a clinical syndrome</strong> defined by the Berlin criteria: acute onset, bilateral opacities, non-cardiogenic, and P/F ≤ 300 with PEEP ≥ 5.</li>
+                <li><strong>Sepsis is the most common cause</strong> of ARDS. Treat the underlying condition aggressively.</li>
+                <li><strong>Lung-protective ventilation</strong> (tidal volume 6 mL/kg IBW, plateau ≤ 30 cm H<sub>2</sub>O) reduces mortality.</li>
+                <li><strong>Driving pressure</strong> (plateau − PEEP) ≤ 15 cm H<sub>2</sub>O is a key prognostic marker.</li>
+                <li><strong>Prone positioning</strong> improves survival in severe ARDS (P/F ≤ 100) and should be used early.</li>
+                <li><strong>Conservative fluid management</strong> is preferred; avoid over-resuscitation.</li>
+                <li><strong>ARDS is not a diagnosis of exclusion</strong>—use the Berlin criteria to diagnose.</li>
+                <li><strong>Survivors have significant morbidity</strong>; pulmonary rehabilitation and follow-up are essential.</li>
+                <li><strong>Prevention</strong> through early recognition of sepsis, vaccination, and smoking cessation is paramount.</li>
+                <li><strong>Always consider ARDS</strong> in any patient with acute hypoxaemic respiratory failure and bilateral opacities.</li>
+            </ol>
+        </div>
+
+        <!-- ========== REFERENCES ========== -->
+        <div class="ref-card">
+            <h3>References and Further Reading</h3>
+            <ul>
+                <li>ARDS Definition Task Force. Acute Respiratory Distress Syndrome: The Berlin Definition. <em>JAMA</em>. 2012;307(23):2526-2533.</li>
+                <li>ARDSNet. Ventilation with Lower Tidal Volumes as Compared with Traditional Tidal Volumes for Acute Lung Injury and the ARDS. <em>N Engl J Med</em>. 2000;342:1301-1308.</li>
+                <li>Guerin C, et al. Prone Positioning in Severe ARDS. <em>N Engl J Med</em>. 2013;368:2159-2168.</li>
+                <li>Papazian L, et al. Neuromuscular Blockers in Early ARDS. <em>N Engl J Med</em>. 2010;363:1107-1116.</li>
+                <li>Fan E, et al. An Official ATS/ERS/ESICM/SCCM Clinical Practice Guideline: Mechanical Ventilation in ARDS. <em>Am J Respir Crit Care Med</em>. 2017;195(9):1253-1263.</li>
+                <li>Grasselli G, et al. ESICM Guidelines on Acute Respiratory Distress Syndrome: Definition, Phenotyping, and Management. <em>Intensive Care Med</em>. 2023;49:727-759.</li>
+                <li>Matthay MA, et al. The Acute Respiratory Distress Syndrome: Pathogenesis and Treatment. <em>Annu Rev Med</em>. 2019;70:239-257.</li>
+                <li>Wheeler AP, Bernard GR. Acute Lung Injury and the Acute Respiratory Distress Syndrome: A Clinical Review. <em>Lancet</em>. 2007;369(9572):1553-1564.</li>
+            </ul>
+        </div>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <p>
+                <strong>Dr. Hamid Fazal's Clinical Pulmonology &amp; Respiratory Medicine Series</strong><br />
+                Understanding Respiratory Medicine Through Clinical Reasoning, Evidence, and Compassionate Care
+            </p>
+            <p style="margin-top:0.5rem;font-size:0.85rem;color:#4d6d8a;">
+                &copy; 2026 &bull; All content is for educational purposes &bull; <span class="text-muted">ARDS &bull; Acute Respiratory Distress Syndrome</span>
+            </p>
+        </footer>
+
+    </div>
+    <!-- /container -->
+
+</body>
+</html>
